@@ -1,0 +1,2 @@
+import {SCREEN_TITLE,SCREEN_PLAY,SCREEN_OVER} from './render.js';
+export function stageShot(name,world){world.reset();let s=world.state;if(name==='play'){s.time=128;s.score=[2,1];s.phase='play';s.controlled=2;s.possessor=-1;s.ball.x=493;s.ball.y=298;s.ball.vx=68;s.ball.vy=23;s.players.forEach((p,i)=>{p.x+=Math.sin(i*4)*22;p.y+=Math.cos(i*3)*18;p.dir=Math.atan2(s.ball.y-p.y,s.ball.x-p.x)});return {screen:SCREEN_PLAY}}if(name==='end'){s.time=0;s.score=[3,2];s.phase='end';return {screen:SCREEN_OVER}}return {screen:SCREEN_TITLE}}
